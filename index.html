@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAP Catering: street food catering for offices, lofts and parties</title>
+<meta name="description" content="Street food catering for 20 to 500 guests: pizza sandwiches, mini burgers, tacos and canapés. Build your order online and get a quote within 24 hours.">
+<meta name="theme-color" content="#a3201b">
+<meta name="robots" content="noindex, nofollow"><!-- a preview copy: keep it out of search engines until the real contacts and texts are in -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="RAP Catering: street food catering for offices, lofts and parties">
+<meta property="og:description" content="Pizza sandwiches, mini burgers, tacos and canapés for 20 to 500 guests. Build your order online.">
+<meta property="og:image" content="assets/hero/spread.webp">
+<link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico?v=2" sizes="any">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="chat.css?v=13">
+<!-- first-screen picture starts loading before the scripts run -->
+<link rel="preload" as="image" type="image/webp" href="assets/hero/spread.webp" imagesrcset="assets/hero/spread-s.webp 448w, assets/hero/spread-m.webp 640w, assets/hero/spread.webp 896w" imagesizes="(max-width:760px) 72vw, 38vw" fetchpriority="high">
+<!-- fonts are served from assets/fonts/ (see the top of styles.css); nothing loads from other sites -->
+<!-- the language is known before the first paint, so the right headline font is the one that starts loading -->
+<script>(function(){var l="en";try{l=new URLSearchParams(location.search).get("lang")||JSON.parse(localStorage.getItem("rap-lang")||"null")||((navigator.language||"").toLowerCase().indexOf("ru")===0?"ru":"en")}catch(e){}if(l==="ru")document.documentElement.lang="ru";var p=document.createElement("link");p.rel="preload";p.as="font";p.type="font/woff2";p.crossOrigin="";p.href="assets/fonts/"+(l==="ru"?"fira-sans-extra-condensed-900-cyrillic.woff2":"sofia-sans-extra-condensed-latin-1.woff2");document.head.appendChild(p)})()</script>
+</head>
+<body>
+<noscript><p class="nojs">The menu and the order form need JavaScript. Please turn it on, or email us at <a href="mailto:hello@rapcatering.com">hello@rapcatering.com</a>.</p></noscript>
+<div class="intro" aria-hidden="true"><div class="intro-cloth"></div><i class="mask mascot intro-mascot"></i></div>
+<!-- cursor: a small flat fork, black with a white outline like the system arrow, so it reads on any background. It leans like the arrow too.
+     The tip of the middle tine is the pointer; on a press it swings upright and drives into the page. -->
+<div class="cursor gone" aria-hidden="true">
+  <div class="cursor-face"><svg class="fk-svg" viewBox="-12 -8 56 56" aria-hidden="true"><g transform="rotate(-22)">
+<path class="fk-body" d="M-6 14.4L-6 3Q-6 .9-4.6 .9Q-3.2 .9-3.2 3L-3.2 11.2A.9 .9 0 0 0-1.4 11.2L-1.4 2.4Q-1.4 0 0 0Q1.4 0 1.4 2.4L1.4 11.2A.9 .9 0 0 0 3.2 11.2L3.2 3Q3.2 .9 4.6 .9Q6 .9 6 3L6 14.4C6 18.6 2.2 18.6 1.9 21.5L1.9 22C2.2 27 3.2 31 3.2 36.5C3.2 39.6 1.8 41 0 41C-1.8 41-3.2 39.6-3.2 36.5C-3.2 31-2.2 27-1.9 22L-1.9 21.5C-2.2 18.6-6 18.6-6 14.4Z"/>
+<path class="fk-collar" d="M-2.05 21.2L2.05 21.2L2.1 23.2L-2.1 23.2Z"/><circle class="fk-rivet" cx="0" cy="28.2" r=".95"/><circle class="fk-rivet" cx="0" cy="36.2" r="1.05"/></g></svg></div>
+  <i class="cursor-dot"></i>
+  <i class="cursor-hit"></i>
+  <span class="cursor-label" data-cursor-label></span>
+</div>
+
+<header class="nav" id="top">
+  <a class="nav-logo" href="#top" aria-label="RAP Catering"><span class="logo-face" data-eyes aria-hidden="true"><i class="mask mascot"></i></span><span class="cond">RAP<small>catering</small></span></a>
+  <div class="nav-right">
+    <div class="lang" role="group" aria-label="Language"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div>
+    <button class="btn ink cart-btn" data-open-cart data-i18n-aria="cart.label" aria-label="Your order"><span class="cart-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 7h18l-2 13H5L3 7Z M8 7V5a4 4 0 0 1 8 0v2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      <b class="cart-count" data-count>0</b></span><span data-total>Your order</span></button>
+  </div>
+</header>
+
+<main>
+<!-- HERO: drawn catering table on a checkered cloth, stickers follow the mouse -->
+<section class="hero" data-hero>
+  <div class="hero-cloth" data-depth="0.15" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <h1 class="cond hero-title" data-i18n-html="hero.h1" data-split></h1>
+      <p class="hero-in" data-i18n="hero.p"></p>
+      <div class="hero-cta hero-in"><a class="btn magnetic" href="#menu" data-open-menu data-i18n="hero.cta"></a><a class="btn light magnetic" href="#menu" data-open-menu data-go="sets" data-i18n="hero.cta2"></a></div>
+      <ul class="hero-facts hero-in">
+        <li><b class="cond">20–500</b><span data-i18n="hero.f1"></span></li><li><b class="cond">88</b><span data-i18n="hero.f2"></span></li><li><b class="cond">24h</b><span data-i18n="hero.f3"></span></li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="spread" data-depth="0.35"><img src="assets/hero/spread.webp" srcset="assets/hero/spread-s.webp 448w, assets/hero/spread-m.webp 640w, assets/hero/spread.webp 896w" sizes="(max-width:760px) 72vw, 38vw" width="896" height="1088" alt="" fetchpriority="high" decoding="async"></div>
+      <img class="float f1" data-depth="0.9" src="assets/hero/cut-sandwich-s.webp" srcset="assets/hero/cut-sandwich-s.webp 260w, assets/hero/cut-sandwich.webp 520w" sizes="(max-width:760px) 30vw, 16vw" width="520" height="271" alt="" decoding="async">
+      <img class="float f2" data-depth="1.3" src="assets/hero/cut-burger-s.webp" srcset="assets/hero/cut-burger-s.webp 240w, assets/hero/cut-burger.webp 480w" sizes="(max-width:760px) 30vw, 16vw" width="480" height="520" alt="" decoding="async">
+      <img class="float f3" data-depth="0.7" src="assets/hero/cut-churros-s.webp" srcset="assets/hero/cut-churros-s.webp 168w, assets/hero/cut-churros.webp 337w" sizes="(max-width:760px) 30vw, 16vw" width="337" height="520" alt="" decoding="async">
+      <img class="float f4" data-depth="1.1" src="assets/hero/cut-hotdog-s.webp" srcset="assets/hero/cut-hotdog-s.webp 260w, assets/hero/cut-hotdog.webp 520w" sizes="(max-width:760px) 30vw, 16vw" width="520" height="401" alt="" decoding="async">
+      <img class="float f5" data-depth="1.6" src="assets/hero/cut-soda-s.webp" srcset="assets/hero/cut-soda-s.webp 82w, assets/hero/cut-soda.webp 164w" sizes="(max-width:760px) 30vw, 16vw" width="164" height="520" alt="" decoding="async">
+      <img class="float f6" data-depth="0.5" src="assets/hero/cut-cherry-s.webp" srcset="assets/hero/cut-cherry-s.webp 250w, assets/hero/cut-cherry.webp 499w" sizes="(max-width:760px) 30vw, 16vw" width="499" height="520" alt="" decoding="async">
+      <div class="stamp" data-depth="0.6">
+        <svg viewBox="0 0 190 190"><defs><path id="ring" d="M95,95 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs><text><textPath href="#ring">STREET FOOD · RAP CATERING · STREET FOOD ·</textPath></text></svg>
+        <i class="mask mascot wink"></i>
+      </div>
+    </div>
+  </div>
+  <div class="marquee cond" aria-hidden="true" data-open-menu data-cursor="menu"><div class="marquee-track" data-marquee></div></div>
+</section>
+
+<!-- THE ESSENTIALS, right after the first screen: four facts as stops on a road the delivery van drives along while the page scrolls, then a few short answers -->
+<section class="know" id="know">
+  <div class="head">
+    <h2 class="cond sec-title" data-i18n-html="faq.h2" data-split></h2>
+    <div class="head-side"><p class="reveal" data-i18n="faq.p"></p>
+      <div class="mt-btns reveal"><a class="btn magnetic" href="#menu" data-open-menu data-i18n="menu.open"></a><button class="btn light" type="button" data-open-chat data-i18n="foot.chat"></button></div></div>
+  </div>
+  <div class="route reveal" data-route>
+    <div class="facts" data-know></div>
+    <div class="road" aria-hidden="true"><span class="road-van" data-van></span></div>
+  </div>
+  <div class="faq-list reveal" data-faq></div>
+</section>
+
+<!-- STYLING: how the catering is dressed. Ours is red and white with the mascot; the switch shows the same things in a client's colours -->
+<section class="brand" id="style">
+  <div class="head">
+    <h2 class="cond sec-title" data-i18n-html="style.h2" data-split></h2>
+    <div class="head-side"><p class="reveal" data-i18n="style.p"></p></div>
+  </div>
+  <div class="kit reveal" data-kit data-brand="rap">
+    <div class="kit-switch" role="group" data-i18n-aria="style.pick">
+      <button type="button" class="kit-b" data-brand-pick="rap" aria-pressed="true"><i class="mask mascot" aria-hidden="true"></i><span data-i18n="style.ours"></span></button>
+      <span class="kit-or" data-i18n="style.yours"></span>
+      <button type="button" class="kit-sw" data-brand-pick="a" aria-pressed="false" style="--c:#1d4ed8;--c2:#eef3ff"></button>
+      <button type="button" class="kit-sw" data-brand-pick="b" aria-pressed="false" style="--c:#0f7a4f;--c2:#effaf3"></button>
+      <button type="button" class="kit-sw" data-brand-pick="c" aria-pressed="false" style="--c:#17140f;--c2:#f3dfa2"></button>
+    </div>
+    <div class="kit-grid"><figure class="kit-it"><div class="kit-art"><svg viewBox="0 0 160 140" aria-hidden="true"><path class="k2 ko" d="M22 52h116v66q0 8-8 8H30q-8 0-8-8z"/><path class="k1" d="M22 108h8v8h-8zM30 116h8v8h-8zM38 108h8v8h-8zM46 116h8v8h-8zM54 108h8v8h-8zM62 116h8v8h-8zM70 108h8v8h-8zM78 116h8v8h-8zM86 108h8v8h-8zM94 116h8v8h-8zM102 108h8v8h-8zM110 116h8v8h-8zM118 108h8v8h-8zM126 116h8v8h-8zM134 108h8v8h-8z"/><path class="kn ko" d="M22 52h116v66q0 8-8 8H30q-8 0-8-8z"/><path class="kn ko" d="M64 30v-7q0-7 7-7h18q7 0 7 7v7"/><path class="k1 ko" d="M14 36q0-7 7-7h118q7 0 7 7v17H14z"/></svg><span class="kit-logo" style="left:50.0%;top:57.1%;width:21.2%"><i class="mask mascot"></i><svg class="kit-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.9 6.6 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 8.8l7.1-.7z"/></svg></span></div><figcaption data-kit-cap></figcaption></figure><figure class="kit-it"><div class="kit-art"><svg viewBox="0 0 160 140" aria-hidden="true"><path class="kw" d="M92 30L103 5"/><path class="kw2" d="M92 30L103 5"/><path class="k1" d="M46 40h68l-9 82q-1 8-9 8H64q-8 0-9-8z"/><path class="k2" d="M48.8 66h62.4l-3.4 31H52.2z"/><path class="kn ko" d="M46 40h68l-9 82q-1 8-9 8H64q-8 0-9-8z"/><rect class="k2 ko" x="39" y="28" width="82" height="13" rx="5.5"/></svg><span class="kit-logo" style="left:50.0%;top:58.2%;width:15.0%"><i class="mask mascot"></i><svg class="kit-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.9 6.6 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 8.8l7.1-.7z"/></svg></span></div><figcaption data-kit-cap></figcaption></figure><figure class="kit-it"><div class="kit-art"><svg viewBox="0 0 160 140" aria-hidden="true"><path class="ko" fill="#e9a24f" d="M38 116h84v5q0 9-9 9H47q-9 0-9-9z"/><rect class="ko" fill="#5a3826" x="34" y="102" width="92" height="14" rx="7"/><path class="ko" fill="#ffc94d" d="M36 96h88v6l-14 9l-12-9H36z"/><path class="ko" fill="#79b356" d="M32 97q0-7 8-7h80q8 0 8 7q-8 7-16 0q-8 7-16 0q-8 7-16 0q-8 7-16 0q-8 7-16 0q-8 7-16 0z"/><path class="kpick" d="M80 78V12"/><path class="ko" fill="#e9a24f" d="M36 90q0-28 44-28t44 28z"/><path class="kpick" d="M80 62V12"/><path class="k1 ko" d="M80 12h48l-9 13l9 13H80z"/></svg><span class="kit-logo inv" style="left:61.2%;top:17.9%;width:10.6%"><i class="mask mascot"></i><svg class="kit-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.9 6.6 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 8.8l7.1-.7z"/></svg></span></div><figcaption data-kit-cap></figcaption></figure><figure class="kit-it"><div class="kit-art"><svg viewBox="0 0 160 140" aria-hidden="true"><g transform="rotate(-8 80 70)"><rect class="k2" x="30" y="20" width="100" height="100" rx="4"/><path class="k1" d="M30 20h20v20h-20zM30 60h20v20h-20zM30 100h20v20h-20zM50 40h20v20h-20zM50 80h20v20h-20zM70 20h20v20h-20zM70 60h20v20h-20zM70 100h20v20h-20zM90 40h20v20h-20zM90 80h20v20h-20zM110 20h20v20h-20zM110 60h20v20h-20zM110 100h20v20h-20z"/><rect class="kn ko" x="30" y="20" width="100" height="100" rx="4"/></g></svg><span class="kit-logo disc" style="left:50.0%;top:50.0%;width:27.5%"><i class="mask mascot"></i><svg class="kit-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.9 6.6 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 8.8l7.1-.7z"/></svg></span></div><figcaption data-kit-cap></figcaption></figure><figure class="kit-it"><div class="kit-art"><svg viewBox="0 0 160 140" aria-hidden="true"><circle class="k1 ko" cx="80" cy="70" r="52"/><circle class="kdash" cx="80" cy="70" r="43.5"/><circle class="k2" cx="80" cy="70" r="33"/></svg><span class="kit-logo" style="left:50.0%;top:50.0%;width:28.8%"><i class="mask mascot"></i><svg class="kit-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.9 6.6 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 8.8l7.1-.7z"/></svg></span></div><figcaption data-kit-cap></figcaption></figure><figure class="kit-it"><div class="kit-art"><svg viewBox="0 0 160 140" aria-hidden="true"><g transform="rotate(5 80 70)"><rect class="k2" x="42" y="12" width="76" height="116" rx="7"/><path class="k1" d="M42 19q0-7 7-7h62q7 0 7 7v29H42z"/><rect class="kn ko" x="42" y="12" width="76" height="116" rx="7"/><path class="kt" d="M54 64h52M54 79h52M54 94h34M54 109h44"/></g></svg><span class="kit-logo inv" style="left:51.9%;top:21.4%;width:12.5%"><i class="mask mascot"></i><svg class="kit-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.9 6.6 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 8.8l7.1-.7z"/></svg></span></div><figcaption data-kit-cap></figcaption></figure></div>
+    <p class="kit-note"><span class="kit-key" aria-hidden="true"><svg class="kit-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.9 6.6 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 8.8l7.1-.7z"/></svg></span><span><span class="kit-keyt" data-i18n="style.key"></span> <span data-i18n="style.note"></span></span></p>
+  </div>
+  <div class="brand-cta reveal"><button class="btn light magnetic" type="button" data-open-chat data-i18n="foot.chat"></button><a class="btn ink magnetic" href="#menu" data-open-menu data-i18n="menu.open"></a></div>
+</section>
+
+<section class="lofts" id="lofts">
+  <div class="lofts-copy">
+    <h2 class="cond sec-title" data-i18n-html="lofts.h2" data-split></h2>
+    <p class="reveal" data-i18n="lofts.p"></p>
+    <ul class="loft-points reveal">
+      <li><b data-i18n="lofts.b1"></b><span data-i18n="lofts.t1"></span></li>
+      <li><b data-i18n="lofts.b2"></b><span data-i18n="lofts.t2"></span></li>
+      <li><b data-i18n="lofts.b3"></b><span data-i18n="lofts.t3"></span></li>
+    </ul>
+    <a class="btn magnetic" href="#order" data-open-cart data-venue="1" data-i18n="lofts.cta"></a>
+  </div>
+  <div class="loft-visual">
+    <div class="loft-photos" data-lofts></div>
+    <div class="loft-owner reveal">
+      <i class="mask mascot" aria-hidden="true"></i>
+      <div><b class="cond" data-i18n="lofts.ownerB"></b><p data-i18n="lofts.ownerP"></p></div>
+      <a class="btn light" href="mailto:hello@rapcatering.com?subject=Loft%20partnership" data-i18n="lofts.ownerBtn"></a>
+    </div>
+  </div>
+</section>
+
+<div class="events cond" data-events aria-hidden="true"></div>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <div class="foot-mascot" data-follow aria-hidden="true"><i class="mask mascot"></i></div>
+    <h2 class="cond sec-title" data-i18n-html="foot.h2"></h2>
+  </div>
+  <div class="foot-cols">
+    <p><span data-i18n="foot.write"></span><br><a class="foot-mail" href="mailto:hello@rapcatering.com">hello@rapcatering.com</a></p>
+    <p class="foot-btns"><button class="btn light magnetic" type="button" data-open-chat data-i18n="foot.chat"></button><a class="btn magnetic" href="#menu" data-open-menu data-i18n="menu.open"></a></p>
+  </div>
+  <div class="foot-giant cond" aria-hidden="true"><span>RAP</span><span>catering</span></div>
+  <div class="foot-base"><span>© RAP Catering</span><span data-i18n="foot.tag"></span></div>
+</footer>
+<div class="checkbar" aria-hidden="true"></div>
+
+<!-- the menu is always one click away: a round black button in the bottom left corner, with a little menu booklet that has the mascot on its cover -->
+<button class="fab-menu" type="button" data-open-menu data-i18n-aria="menu.open"><span class="fab-ico" aria-hidden="true"><span class="fab-book"><span class="fab-page"></span><span class="fab-leaf l2"></span><span class="fab-leaf l1"></span><span class="fab-cover"><i class="mask mascot"></i></span></span></span><span class="fab-t" data-i18n="mbar.menu"></span></button>
+<!-- phones: once something is added, the order sits in a bar along the bottom and the floating buttons move up above it -->
+<div class="mbar" data-mbar hidden>
+  <button class="mbar-order" type="button" data-open-cart><span><b data-count>0</b> <span data-i18n="mbar.items"></span></span><span data-total>$0.00</span><span data-i18n="mbar.view"></span></button>
+</div>
+
+<!-- the cover of the menu: it flies out of the floating button, grows to the size of the menu window and opens like a book -->
+<div class="mcover-stage" aria-hidden="true" hidden><div class="mcover"><i class="mask mascot"></i><b class="cond" data-i18n="sheet.title"></b><span class="mcover-shade"></span></div></div>
+
+<!-- MENU: a pop-up window. Sections are pages standing side by side: the book scrolls sideways, one page per swipe; the ready-made sets are the last page. Close and Filters on the left of its bar, the PDF and the order on the right. -->
+<div class="mscrim" data-close-menu hidden></div>
+<div class="msheet" id="menu-sheet" role="dialog" aria-modal="true" aria-labelledby="ms-title" hidden>
+  <header class="ms-bar">
+    <div class="ms-left">
+      <button class="ms-back" type="button" data-close-menu><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span data-i18n="sheet.close"></span></button>
+      <button class="ms-filter" type="button" data-filter aria-expanded="false" aria-controls="menu-filter"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="8" cy="17" r="2.6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span data-i18n="filter.btn"></span><b data-filter-n hidden>0</b></button>
+    </div>
+    <div class="ms-title cond" id="ms-title"><span class="logo-face" data-eyes aria-hidden="true"><i class="mask mascot"></i></span><span data-i18n="sheet.title"></span></div>
+    <div class="ms-right">
+      <a class="btn light hide-sm" href="RAP_Catering_Menu.pdf" download data-i18n="nav.pdf"></a>
+      <button class="btn ink cart-btn" data-open-cart data-i18n-aria="cart.label" aria-label="Your order"><span class="cart-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 7h18l-2 13H5L3 7Z M8 7V5a4 4 0 0 1 8 0v2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+        <b class="cart-count" data-count>0</b></span><span data-total>Your order</span></button>
+    </div>
+  </header>
+  <!-- filters for the whole menu: leave out dishes with some ingredients, or keep only the dishes that have some -->
+  <div class="mfilter" id="menu-filter" data-filter-panel role="group" aria-labelledby="mf-h" tabindex="-1" hidden>
+    <div class="mf-head"><h3 class="cond" id="mf-h" data-i18n="filter.title"></h3><button class="mf-reset" type="button" data-filter-reset data-i18n="filter.reset" hidden></button></div>
+    <div data-filter-body></div>
+    <div class="mf-foot"><span data-filter-count></span><button class="btn" type="button" data-filter-close data-i18n="filter.done"></button></div>
+  </div>
+  <div class="ms-body">
+    <nav class="cats" data-tabs role="tablist" data-i18n-aria="menu.cats"></nav>
+    <div class="book" data-menu data-book></div>
+  </div>
+</div>
+
+<!-- order drawer -->
+<div class="scrim" data-close-cart hidden></div>
+<aside class="drawer" id="order" aria-hidden="true">
+  <div class="drawer-head"><h2 class="cond" data-i18n="drawer.title"></h2><button class="x" data-close-cart data-i18n-aria="drawer.close" aria-label="Close">×</button></div>
+  <div class="drawer-scroll">
+    <div class="empty" data-empty><i class="mask mascot"></i><p data-i18n-html="drawer.empty"></p><a class="btn" href="#menu" data-open-menu data-i18n="drawer.go"></a></div>
+    <ul class="lines" data-lines></ul>
+    <div class="summary" data-summary hidden>
+      <div class="lines-foot"><button class="add-more" type="button" data-open-menu data-i18n="drawer.add"></button><button class="clear" type="button" data-clear data-i18n="drawer.clear"></button></div>
+      <label class="guests"><span data-i18n="drawer.guests"></span> <span class="stepper"><button type="button" data-guests="-">−</button><input type="number" min="1" value="20" data-guests-input data-i18n-aria="drawer.guests"><button type="button" data-guests="+">+</button></span></label>
+      <form class="promo" data-promo novalidate>
+        <input name="code" autocomplete="off" spellcheck="false" data-i18n-ph="promo.ph" data-i18n-aria="promo.ph">
+        <button class="btn light" type="submit" data-i18n="promo.apply"></button>
+      </form>
+      <p class="promo-msg" data-promo-msg></p>
+      <div class="sum-row"><span data-i18n="drawer.food"></span><span data-subtotal>$0.00</span></div>
+      <div class="sum-row disc" data-set-row hidden><span data-set-label></span><span data-set-disc>−$0.00</span></div>
+      <div class="sum-row disc" data-disc-row hidden><span data-disc-label></span><span data-disc>−$0.00</span></div>
+      <div class="sum-row total"><span data-i18n="drawer.total"></span><b data-grand>$0.00</b></div>
+      <div class="sum-row muted"><span data-i18n="drawer.per"></span><span data-per-guest>—</span></div>
+      <div class="sum-row muted"><span data-i18n="drawer.pcs"></span><span data-pcs-guest>—</span></div>
+      <p class="hint" data-hint></p>
+      <form class="req" data-form novalidate>
+        <h3 class="cond" data-i18n="form.h"></h3>
+        <div class="row2"><label><span data-i18n="form.date"></span><input type="date" name="date" required></label><label><span data-i18n="form.time"></span><input type="time" name="time"></label></div>
+        <label><span data-i18n="form.venue"></span><select name="venue"><option value="1" data-i18n="form.v1"></option><option value="2" data-i18n="form.v2"></option><option value="3" data-i18n="form.v3"></option><option value="4" data-i18n="form.v4"></option><option value="5" data-i18n="form.v5"></option></select></label>
+        <label><span data-i18n="form.addr"></span><input name="address" data-i18n-ph="form.opt"></label>
+        <div class="row2"><label><span data-i18n="form.name"></span><input name="name" required autocomplete="name"></label><label><span data-i18n="form.contact"></span><input name="contact" required autocomplete="email"></label></div>
+        <label><span data-i18n="form.note"></span><textarea name="note" rows="2" data-i18n-ph="form.noteph"></textarea></label>
+        <p class="fine"><span data-i18n="form.fine"></span> <span data-i18n="form.privacy"></span></p>
+        <button class="btn full" type="submit" data-i18n="form.send"></button>
+      </form>
+      <div class="sent" data-sent hidden>
+        <i class="mask mascot"></i><h3 class="cond" data-sent-h></h3><p data-sent-p></p>
+        <div class="send-btns" data-send-btns><a class="btn" data-send="mail" data-i18n="sent.mail"></a><a class="btn light" data-send="wa">WhatsApp</a><a class="btn light" data-send="tg">Telegram</a><button class="btn light" data-send="copy" type="button" data-i18n="sent.copy"></button></div>
+        <pre data-preview></pre>
+        <button class="clear sent-back" type="button" data-sent-back data-i18n="sent.back"></button>
+      </div>
+    </div>
+  </div>
+</aside>
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+
+<script src="i18n.js?v=13" defer></script>
+<script src="menu.js?v=13" defer></script>
+<script src="menu-ru.js?v=13" defer></script>
+<script src="photos.js?v=13" defer></script>
+<script src="photos-local.js?v=13" defer></script>
+<script src="promo.js?v=13" defer></script>
+<script src="app.js?v=13" defer></script>
+<script src="chat-config.js?v=13" defer></script>
+<script src="chat.js?v=13" defer></script>
+</body>
+</html>
