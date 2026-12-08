@@ -704,8 +704,6 @@ section{padding:110px var(--pad)}
 .foot-cols{display:flex;justify-content:space-between;align-items:center;gap:30px;margin-top:46px;padding-top:30px;border-top:1px solid rgba(255,255,255,.15)}
 .foot p{color:#bdb2a3;line-height:1.8}
 .foot-btns{display:flex;gap:12px;flex-wrap:wrap}
-.foot-giant{display:flex;align-items:flex-end;gap:.08em;margin-top:50px;color:var(--red2);font-size:clamp(120px,24vw,380px);line-height:.76;white-space:nowrap}
-.foot-giant span:last-child{font-family:var(--serif);font-style:italic;text-transform:none;font-weight:700;font-size:.26em;line-height:1;color:var(--paper);padding-bottom:.12em}
 .foot-base{display:flex;justify-content:space-between;margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255,255,.15);font-size:12px;color:#8c8276;text-transform:uppercase;letter-spacing:.12em}
 
 /* ================= DRAWER ================= */
@@ -1209,29 +1207,41 @@ body.menu-open .rc-agent{animation:none}
 .lane-road{position:absolute;left:14px;right:14px;top:calc(50% + min(46px,var(--lane) * .2));height:4px;border-radius:2px;background:repeating-linear-gradient(90deg,rgba(255,250,241,.85) 0 22px,transparent 22px 40px)}
 .lane .van{position:absolute;z-index:1;left:50%;top:50%;width:calc(var(--lane) * .64);translate:calc(-50% + var(--run,0) * var(--lane) * .22) -62%}
 .book[data-dir=f] .lane .van{scale:-1 1}
-.book[data-dir=f] .lane .van-m{scale:-1 1}
+.book[data-dir=f] .lane .van-m,.book[data-dir=f] .lane .van-tag{scale:-1 1}
 
 /* the van */
-.van{position:relative;display:block;aspect-ratio:260/140}
+.van{position:relative;display:block;aspect-ratio:260/140;--gold:#f4b63a}
 .van svg{display:block;width:100%;height:100%;overflow:visible}
+/* a food truck: serving hatch with a striped awning, the mascot at the window, a boombox on the roof, gold rims */
 .van-body{fill:var(--van,var(--red2))}
-.van-roof,.van-chk{fill:var(--van2,var(--paper))}
+.van-drip{fill:var(--van2,var(--paper))}
 .van-line{fill:none;stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
+.van-box{fill:var(--paper);stroke:var(--ink);stroke-width:3}
+.van-grip{fill:none;stroke:var(--paper);stroke-width:3;stroke-linejoin:round}
+.van-spk{fill:var(--ink)}.van-cone{fill:var(--gold)}.van-deck{fill:var(--van,var(--red2));stroke:var(--ink);stroke-width:1.6}
+.van-win{fill:#ffe6a6;stroke:var(--ink);stroke-width:3.5}
+.van-pend{fill:none;stroke:var(--ink);stroke-width:1.8}.van-shade{fill:var(--ink)}
+.van-b1{fill:var(--van,var(--red2));stroke:var(--ink);stroke-width:1.5}.van-b2{fill:var(--gold);stroke:var(--ink);stroke-width:1.5}
+.van-ctr{fill:var(--paper);stroke:var(--ink);stroke-width:3}
+.van-aw{fill:var(--paper)}.van-aws{fill:var(--ink)}
+.van-awl{fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linejoin:round}
+.van-tag{font-family:var(--display);font-weight:900;font-size:25px;letter-spacing:.02em;fill:var(--paper);paint-order:stroke;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;transform-box:fill-box;transform-origin:center}
+.van-star{fill:var(--gold);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
 .van-glass{fill:#c4e4ea;stroke:var(--ink);stroke-width:3.5;stroke-linejoin:round}
 .van-glint{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}
 .van-door{fill:none;stroke:var(--ink);stroke-width:2.4;opacity:.5}
 .van-handle{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
-.van-badge{fill:var(--paper);stroke:var(--ink);stroke-width:3.5}
 .van-bump{fill:var(--paper);stroke:var(--ink);stroke-width:3}
 .van-lamp{fill:#ffd35c;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
-.van-tire{fill:var(--ink)}.van-rim{fill:var(--paper)}.van-hub{fill:var(--red2)}
-.van-spoke{fill:none;stroke:var(--ink);stroke-width:2.6}
+.van-tire{fill:var(--ink)}.van-wall{fill:none;stroke:var(--paper);stroke-width:2}.van-rim{fill:var(--gold)}.van-hub{fill:var(--ink)}
+.van-spoke{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
 .van-wheel{transform-box:fill-box;transform-origin:center;rotate:var(--spin,0deg)}
 .van-shadow{fill:rgba(0,0,0,.24)}
-.van-speed{opacity:0;transition:opacity .2s}
+.van-speed,.van-notes{opacity:0;transition:opacity .2s}
 .van-speed path{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round}
-.van-m{position:absolute;left:31.5%;top:39.3%;height:24%;translate:-50% -50%;color:var(--red)}
-.moving .van-speed{opacity:.9}
+.van-notes path{fill:currentColor}
+.van-m{position:absolute;left:27.3%;top:43.2%;height:21.5%;translate:-50% -50%;color:var(--red)}
+.moving .van-speed,.moving .van-notes{opacity:.9}
 .moving .van svg{animation:vanbob .26s ease-in-out infinite alternate}
 @keyframes vanbob{to{translate:0 -1.6px}}
 @media (max-width:760px){
@@ -1248,7 +1258,7 @@ body.menu-open .rc-agent{animation:none}
 .road:before{content:"";position:absolute;left:22px;right:70px;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:repeating-linear-gradient(90deg,rgba(255,250,241,.8) 0 26px,transparent 26px 48px)}
 .road:after{content:"";position:absolute;right:0;top:0;bottom:0;width:44px;border-radius:0 16px 16px 0;background:repeating-conic-gradient(#fff 0 25%,#221c18 0 50%) 0 0/22px 22px}
 .road-van{position:absolute;left:14px;bottom:12px;width:168px;translate:var(--x,0px) 0;color:var(--muted);will-change:translate}
-.route[data-dir=b] .road-van .van,.route[data-dir=b] .road-van .van-m{scale:-1 1}
+.route[data-dir=b] .road-van .van,.route[data-dir=b] .road-van .van-m,.route[data-dir=b] .road-van .van-tag{scale:-1 1}
 @media (min-width:1181px){
   .fact:after{content:"";position:absolute;left:39px;top:100%;width:4px;height:58px;border-radius:0 0 2px 2px;background:var(--line);transition:background .3s}
   .fact.on:after{background:var(--red2);height:64px}
@@ -1313,4 +1323,23 @@ body.menu-open .rc-agent{animation:none}
   .kit-b{height:42px}.kit-sw{width:42px;height:42px}
   .kit-or{width:100%;margin:2px 0 -4px}
   .kit-note{align-items:flex-start;font-size:14px}
+}
+
+
+/* ---------- the footer, short: one band with the call, the contact and two buttons ---------- */
+.foot{padding:42px var(--pad) 20px}
+.foot-main{display:flex;align-items:center;justify-content:space-between;gap:40px}
+.foot-top{gap:24px}
+.foot-mascot{width:84px}
+.foot .sec-title{font-size:clamp(30px,3.3vw,50px);line-height:.96}
+.foot-cols{flex-direction:column;align-items:flex-end;gap:14px;margin:0;padding:0;border:0;text-align:right}
+.foot p{line-height:1.5;margin:0}
+.foot-base{justify-content:center;gap:10px 28px;flex-wrap:wrap;margin-top:40px;padding:16px 110px 0}   /* the round Menu and Chat buttons sit in the corners: keep the line between them */
+@media (max-width:900px){
+  .foot{padding:34px var(--pad) calc(var(--fab-bottom,14px) + 6px)}   /* with an order in the bar along the bottom, the last line stays above it */
+  .foot-main{flex-direction:column;align-items:flex-start;gap:20px}
+  .foot-top{flex-direction:row;align-items:center;gap:16px}
+  .foot-mascot{width:62px}
+  .foot-cols{align-items:flex-start;text-align:left}
+  .foot-base{flex-direction:column;align-items:center;gap:4px;margin-top:24px;padding:14px 84px 0;text-align:center}
 }
