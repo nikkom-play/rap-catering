@@ -7,7 +7,7 @@
   const RU = window.RAP_MENU_RU || { cats: {}, groups: {}, items: {} };
   const I18N = window.RAP_I18N;
   const PHOTOS = window.RAP_PHOTOS || {};
-  const PV = "?v=14";                              // bump when dish photos are replaced, so browsers drop the old ones
+  const PV = "?v=17";                              // bump when dish photos are replaced, so browsers drop the old ones
   const LOCAL = new Set(window.RAP_LOCAL || []); // dishes with our own catering photos in assets/menu/
   const PROMO = window.RAP_PROMO || {};
   const NO_MEAT = new Set(window.RAP_NO_MEAT || []); // dishes with no meat or fish among the listed ingredients
@@ -262,7 +262,7 @@
     return `<article class="dish${it.veg ? " veg" : ""}" data-id="${it.id}">
       <div class="ph" data-cursor="add" data-id="${it.id}">
         <button class="ph-btn" type="button" data-dish="${it.id}" aria-label="${esc(t("card.addAria", { name }))}">${ph}</button>
-        ${it.signature ? `<span class="badge">${t("card.badge")}</span>` : ""}
+        ${it.signature && lang !== "ru" ? `<span class="badge">${t("card.badge")}</span>` : ""}
         ${it.veg ? `<span class="leaf" title="${t("veg.label")}" role="img" aria-label="${t("veg.label")}">${LEAF}</span>` : ""}
         <span class="plus" aria-hidden="true">+</span>
       </div>
