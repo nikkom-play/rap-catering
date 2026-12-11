@@ -7,7 +7,7 @@
   const RU = window.RAP_MENU_RU || { cats: {}, groups: {}, items: {} };
   const I18N = window.RAP_I18N;
   const PHOTOS = window.RAP_PHOTOS || {};
-  const PV = "?v=22";                              // bump when dish photos are replaced, so browsers drop the old ones
+  const PV = "?v=23";                              // bump when dish photos are replaced, so browsers drop the old ones
   const LOCAL = new Set(window.RAP_LOCAL || []); // dishes with our own catering photos in assets/menu/
   const PROMO = window.RAP_PROMO || {};
   const NO_MEAT = new Set(window.RAP_NO_MEAT || []); // dishes with no meat or fish among the listed ingredients
