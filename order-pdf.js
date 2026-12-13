@@ -6,7 +6,7 @@ window.RAP_PDF = (() => {
   const W = 1240, H = 1754, M = 84;                   // A4 at 150 dpi, side margin
   const RED = "#a3201b", RED2 = "#c9342b", INK = "#1e1a17", MUTED = "#7b6f63", LINE = "#e6d9c4", PAPER = "#fffaf1";
   const css = getComputedStyle(document.documentElement);
-  const DISPLAY = () => css.getPropertyValue("--display").trim() || "Impact,sans-serif";
+  const LOGO = () => css.getPropertyValue("--logo").trim() || "Impact,sans-serif";   // the brand name in the header keeps the logo's narrow face
   const TEXT = () => css.getPropertyValue("--text").trim() || "system-ui,sans-serif";
   const f = (w, px, fam) => `${w} ${px}px ${fam || TEXT()}`;
 
@@ -45,7 +45,7 @@ window.RAP_PDF = (() => {
   async function build(o) {
     const all = [o.brand, o.title, o.made, o.email, ...o.cols, ...o.blocks.flatMap(b => [b.title, ...b.rows.flat()]), ...o.rows.flatMap(r => [r.name, r.unit, r.qty, r.price, r.sum]),
       ...o.totals.flatMap(t => [t.label, t.value]), o.note ? o.note.label + o.note.text : "", o.service ? o.service.label + o.service.value + o.service.note : ""].join(" ");
-    try { await Promise.all([f(900, 60, DISPLAY()), f(500, 24), f(700, 24)].map(font => document.fonts.load(font, all))); } catch {}
+    try { await Promise.all([f(900, 60, LOGO()), f(500, 24), f(700, 24)].map(font => document.fonts.load(font, all))); } catch {}
     const [mascot, ...thumbs] = await Promise.all([loadImg("assets/mascot.svg"), ...o.rows.map(r => loadImg(r.img))]);
 
     const pages = []; let x, y;
@@ -59,7 +59,7 @@ window.RAP_PDF = (() => {
       for (let i = 0; i * 22 < W; i++) { x.fillStyle = i % 2 ? "#fff" : RED2; x.fillRect(i * 22, hh, 22, 11); x.fillStyle = i % 2 ? RED2 : "#fff"; x.fillRect(i * 22, hh + 11, 22, 11); }
       const mh = first ? 104 : 56, mw = Math.round(mh * 1274 / 1455);
       if (mascot) x.drawImage(tinted(mascot, mw, mh, "#fff"), M, (hh - mh) / 2);
-      x.fillStyle = "#fff"; x.font = f(900, first ? 76 : 44, DISPLAY()); x.textAlign = "left";
+      x.fillStyle = "#fff"; x.font = f(900, first ? 76 : 44, LOGO()); x.textAlign = "left";
       x.fillText(o.brand.toUpperCase(), M + mw + 22, hh / 2 + (first ? 26 : 15));
       x.textAlign = "right";
       if (first) { x.font = f(700, 34); x.fillText(o.title, W - M, 84); x.font = f(500, 21); x.globalAlpha = .85; x.fillText(o.made, W - M, 122); x.globalAlpha = 1; }
@@ -78,7 +78,7 @@ window.RAP_PDF = (() => {
     const colW = (W - 2 * M - 40) / 2; let yMax = y;
     o.blocks.forEach((b, i) => {
       const bx = M + i * (colW + 40); let by = y;
-      x.font = f(900, 40, DISPLAY()); x.fillStyle = RED; x.fillText(b.title.toUpperCase(), bx, by); by += 44;
+      x.font = f(700, 29); x.fillStyle = RED; try { x.letterSpacing = "-0.8px"; } catch {} x.fillText(b.title.toUpperCase(), bx, by); by += 44; try { x.letterSpacing = "0px"; } catch {}
       b.rows.filter(r => r[1]).forEach(([label, value]) => {
         x.font = f(700, 16); x.fillStyle = MUTED; x.fillText(label.toUpperCase(), bx, by); by += 30;
         x.font = f(500, 25); x.fillStyle = INK; wrap(x, value, colW).forEach(l => { x.fillText(l, bx, by); by += 32; }); by += 12;
@@ -115,7 +115,7 @@ window.RAP_PDF = (() => {
       if (t.kind === "total") {
         x.fillStyle = INK; x.fillRect(tx, y - 8, tw, 3); y += 44;
         x.font = f(700, 25); x.fillStyle = INK; x.textAlign = "left"; x.fillText(t.label, tx, y);
-        x.font = f(900, 54, DISPLAY()); x.textAlign = "right"; x.fillText(t.value, W - M, y + 6); y += 34;
+        x.font = f(700, 46); x.textAlign = "right"; x.fillText(t.value, W - M, y + 6); y += 34;
       } else {
         x.font = f(500, t.kind === "muted" ? 21 : 24); x.fillStyle = t.kind === "disc" ? RED : t.kind === "muted" ? MUTED : INK;
         x.textAlign = "left"; wrap(x, t.label, tw - 190).slice(0, 1).forEach(l => x.fillText(l, tx, y)); x.textAlign = "right"; x.fillText(t.value, W - M, y); y += 42;

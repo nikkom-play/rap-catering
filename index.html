@@ -14,13 +14,13 @@
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
 <link rel="alternate icon" href="favicon.ico?v=2" sizes="any">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="styles.css?v=25">
-<link rel="stylesheet" href="chat.css?v=25">
+<link rel="stylesheet" href="styles.css?v=26">
+<link rel="stylesheet" href="chat.css?v=26">
 <!-- first-screen picture starts loading before the scripts run -->
 <link rel="preload" as="image" type="image/webp" href="assets/hero/spread.webp" imagesrcset="assets/hero/spread-s.webp 448w, assets/hero/spread-m.webp 640w, assets/hero/spread.webp 896w" imagesizes="(max-width:760px) 72vw, 38vw" fetchpriority="high">
-<!-- fonts are served from assets/fonts/ (see the top of styles.css); nothing loads from other sites -->
+<!-- the type is the Helvetica of the visitor's own device; only the logo's letters have a font file, in assets/fonts/ (see the top of styles.css); nothing loads from other sites -->
 <!-- the language is known before the first paint, so the right headline font is the one that starts loading -->
-<script>(function(){var l="en";try{l=new URLSearchParams(location.search).get("lang")||JSON.parse(localStorage.getItem("rap-lang")||"null")||((navigator.language||"").toLowerCase().indexOf("ru")===0?"ru":"en")}catch(e){}if(l==="ru")document.documentElement.lang="ru";var p=document.createElement("link");p.rel="preload";p.as="font";p.type="font/woff2";p.crossOrigin="";p.href="assets/fonts/"+(l==="ru"?"fira-sans-extra-condensed-900-cyrillic.woff2":"sofia-sans-extra-condensed-latin-1.woff2");document.head.appendChild(p)})()</script>
+<script>(function(){var l="en";try{l=new URLSearchParams(location.search).get("lang")||JSON.parse(localStorage.getItem("rap-lang")||"null")||((navigator.language||"").toLowerCase().indexOf("ru")===0?"ru":"en")}catch(e){}if(l==="ru")document.documentElement.lang="ru";var p=document.createElement("link");p.rel="preload";p.as="font";p.type="font/woff2";p.crossOrigin="";p.href="assets/fonts/"+(l==="ru"?"fira-sans-extra-condensed-900-latin.woff2":"sofia-sans-extra-condensed-latin-1.woff2");document.head.appendChild(p)})()</script>
 </head>
 <body>
 <noscript><p class="nojs">The menu and the order form need JavaScript. Please turn it on, or email us at <a href="mailto:hello@rapcatering.com">hello@rapcatering.com</a>.</p></noscript>
@@ -62,7 +62,7 @@
     <div class="hero-art" aria-hidden="true">
       <div class="spread" data-depth="0.35"><img src="assets/hero/spread.webp" srcset="assets/hero/spread-s.webp 448w, assets/hero/spread-m.webp 640w, assets/hero/spread.webp 896w" sizes="(max-width:760px) 72vw, 38vw" width="896" height="1088" alt="" fetchpriority="high" decoding="async"></div>
       <img class="float f1" data-depth="0.9" src="assets/hero/cut-sandwich-s.webp" srcset="assets/hero/cut-sandwich-s.webp 260w, assets/hero/cut-sandwich.webp 520w" sizes="(max-width:760px) 30vw, 16vw" width="520" height="271" alt="" decoding="async">
-      <img class="float f2" data-depth="1.3" src="assets/hero/cut-burger-s.webp?v=25" srcset="assets/hero/cut-burger-s.webp?v=25 240w, assets/hero/cut-burger.webp?v=25 480w" sizes="(max-width:760px) 30vw, 16vw" width="480" height="520" alt="" decoding="async">
+      <img class="float f2" data-depth="1.3" src="assets/hero/cut-burger-s.webp?v=26" srcset="assets/hero/cut-burger-s.webp?v=26 240w, assets/hero/cut-burger.webp?v=26 480w" sizes="(max-width:760px) 30vw, 16vw" width="480" height="520" alt="" decoding="async">
       <img class="float f3" data-depth="0.7" src="assets/hero/cut-churros-s.webp" srcset="assets/hero/cut-churros-s.webp 168w, assets/hero/cut-churros.webp 337w" sizes="(max-width:760px) 30vw, 16vw" width="337" height="520" alt="" decoding="async">
       <img class="float f4" data-depth="1.1" src="assets/hero/cut-hotdog-s.webp" srcset="assets/hero/cut-hotdog-s.webp 260w, assets/hero/cut-hotdog.webp 520w" sizes="(max-width:760px) 30vw, 16vw" width="520" height="401" alt="" decoding="async">
       <img class="float f5" data-depth="1.6" src="assets/hero/cut-soda-s.webp" srcset="assets/hero/cut-soda-s.webp 82w, assets/hero/cut-soda.webp 164w" sizes="(max-width:760px) 30vw, 16vw" width="164" height="520" alt="" decoding="async">
@@ -78,7 +78,7 @@
 
 <!-- THE OVEN: what sets RAP apart. We come with our own pizza oven and bake the sandwiches and pizzas at the event. -->
 <section class="oven" id="oven">
-  <div class="oven-art reveal"><img src="assets/oven/oven-s.webp?v=25" srcset="assets/oven/oven-s.webp?v=25 640w, assets/oven/oven.webp?v=25 1280w" sizes="(max-width:900px) 92vw, 46vw" width="1280" height="960" alt="" data-i18n-alt="oven.alt" loading="lazy" decoding="async"></div>
+  <div class="oven-art reveal"><img src="assets/oven/oven-s.webp?v=26" srcset="assets/oven/oven-s.webp?v=26 640w, assets/oven/oven.webp?v=26 1280w" sizes="(max-width:900px) 92vw, 46vw" width="1280" height="960" alt="" data-i18n-alt="oven.alt" loading="lazy" decoding="async"></div>
   <div class="oven-copy">
     <h2 class="cond sec-title" data-i18n-html="oven.h2" data-split></h2>
     <p class="reveal" data-i18n="oven.p"></p>
@@ -250,15 +250,15 @@
 </aside>
 <div class="toast" data-toast role="status" aria-live="polite"></div>
 
-<script src="i18n.js?v=25" defer></script>
-<script src="menu.js?v=25" defer></script>
-<script src="menu-ru.js?v=25" defer></script>
-<script src="photos.js?v=25" defer></script>
-<script src="photos-local.js?v=25" defer></script>
-<script src="promo.js?v=25" defer></script>
-<script src="order-pdf.js?v=25" defer></script>
-<script src="app.js?v=25" defer></script>
-<script src="chat-config.js?v=25" defer></script>
-<script src="chat.js?v=25" defer></script>
+<script src="i18n.js?v=26" defer></script>
+<script src="menu.js?v=26" defer></script>
+<script src="menu-ru.js?v=26" defer></script>
+<script src="photos.js?v=26" defer></script>
+<script src="photos-local.js?v=26" defer></script>
+<script src="promo.js?v=26" defer></script>
+<script src="order-pdf.js?v=26" defer></script>
+<script src="app.js?v=26" defer></script>
+<script src="chat-config.js?v=26" defer></script>
+<script src="chat.js?v=26" defer></script>
 </body>
 </html>
