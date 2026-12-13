@@ -7,7 +7,7 @@
   const RU = window.RAP_MENU_RU || { cats: {}, groups: {}, items: {} };
   const I18N = window.RAP_I18N;
   const PHOTOS = window.RAP_PHOTOS || {};
-  const PV = "?v=23";                              // bump when dish photos are replaced, so browsers drop the old ones
+  const PV = "?v=24";                              // bump when dish photos are replaced, so browsers drop the old ones
   const LOCAL = new Set(window.RAP_LOCAL || []); // dishes with our own catering photos in assets/menu/
   const PROMO = window.RAP_PROMO || {};
   const NO_MEAT = new Set(window.RAP_NO_MEAT || []); // dishes with no meat or fish among the listed ingredients
@@ -99,6 +99,15 @@
     return { ids, food, pct, disc, setOff: deal.off, setNames: deal.names, total: food - deal.off - disc };
   };
 
+  // The order counts dishes only. The service (delivery, the oven and the crew at the venue) is shown next to it as a rough range and is never added to the total.
+  // PLACEHOLDER figures until the real ones are known: a share of the dishes, but not less than a floor. In dollars, like the menu prices.
+  const SERVICE = { from: 0.15, to: 0.25, minFrom: 120, minTo: 180 };
+  const serviceRange = food => {
+    const nice = v => lang === "ru" ? Math.round(v * RUB_PER_USD / 500) * 500 / RUB_PER_USD : Math.round(v / 5) * 5; // round to 500 ₽ or to $5
+    const lo = nice(Math.max(SERVICE.minFrom, food * SERVICE.from)), hi = nice(Math.max(SERVICE.minTo, food * SERVICE.to));
+    return lang === "ru" ? money(lo).replace(/\u00a0₽$/, "") + "–" + money(hi) : "$" + lo.toFixed(0) + "–$" + hi.toFixed(0);
+  };
+
   /* ---------- sets (5) ---------- */
   const SETS = [
     { key: "lunch", en: ["For the office", "Team lunch", "pizza sandwiches, salad, mini burgers, brownies"], ru: ["В офис", "Обед", "пицца-сэндвичи, салат, мини-бургеры, брауни"],
@@ -124,6 +133,7 @@
     $$("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
     $$("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); if (el.hasAttribute("data-split")) split(el); });
     $$("[data-i18n-ph]").forEach(el => el.placeholder = t(el.dataset.i18nPh));
+    $$("[data-i18n-alt]").forEach(el => el.alt = t(el.dataset.i18nAlt));
     $$("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
     $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
     const facts = $$(".hero-facts b");
@@ -158,7 +168,7 @@
   }
 
   /* ---------- marquee ---------- */
-  const marqueeIcons = ["sandwich", "burger", "cherry", "churros", "hotdog", "soda"].map(n => `assets/hero/cut-${n}-s.webp`); // half-size stickers are plenty for the ribbon
+  const marqueeIcons = ["sandwich", "burger", "cherry", "churros", "hotdog", "soda"].map(n => `assets/hero/cut-${n}-s.webp${n === "burger" ? PV : ""}`); // half-size stickers are plenty for the ribbon
   function renderMarquee() {
     const m = $("[data-marquee]"); if (!m) return;
     const one = t("marquee").map((w, i) => `<span>${w}</span><img src="${marqueeIcons[i % marqueeIcons.length]}" alt="" decoding="async">`).join("");
@@ -605,6 +615,7 @@
     const per = guests ? pcs / guests : 0;
     $("[data-pcs-guest]").textContent = guests ? per.toFixed(1) : "—";
     $("[data-hint]").textContent = !ids.length ? "" : per < 6 ? t("hint.low") : per > 16 ? t("hint.high") : t("hint.ok");
+    $("[data-service-sum]").textContent = ids.length ? t("drawer.about", { r: serviceRange(food) }) : "";
     const pi = $("[data-promo] input");
     if (document.activeElement !== pi) pi.value = promo || "";
     $("[data-promo]").classList.toggle("applied", !!promo);
@@ -700,7 +711,31 @@
   // request form: goes straight to the team's Telegram when the chat server is up, otherwise the visitor picks a channel
   const form = $("[data-form]");
   { const d = new Date(); form.date.min = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; } // no past dates
-  let orderText = "";
+  let orderText = "", orderPdf = null, orderPdfName = "";
+  const pdfFile = () => new File([orderPdf], orderPdfName, { type: "application/pdf" });
+  // the same order as a sheet for the PDF: the event, the client, the dishes with photos, the sums
+  function orderDoc(f) {
+    const { ids, food, pct, disc, setOff, setNames, total } = totals();
+    const d = new Date(), pad = n => String(n).padStart(2, "0");
+    return {
+      brand: "RAP Catering", email: CONTACT_EMAIL, title: t("pdf.title"),
+      made: t("pdf.made", { d: `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}` }),
+      blocks: [
+        { title: t("pdf.event"), rows: [[t("order.date"), f.date.split("-").reverse().join(".")], [t("pdf.time"), f.time], [t("order.guests"), String(guests)], [t("order.venue"), t("form.v" + f.venue)], [t("pdf.addr"), f.address]] },
+        { title: t("pdf.client"), rows: [[t("order.name"), f.name], [t("order.contact"), f.contact]] }],
+      note: f.note ? { label: t("order.note"), text: f.note } : null,
+      cols: [t("pdf.dish"), t("pdf.qty"), t("pdf.price"), t("pdf.sum")],
+      rows: ids.map(id => { const it = ITEMS[id]; return { img: it.imgT, name: nameOf(it), unit: unitLabel(it), qty: qtyLabel(it, cart[id]) + (isPiece(it) ? " " + t("u." + it.unit) : ""), price: money(it.price), sum: money(it.price * cart[id]) }; }),
+      totals: [
+        { label: t("order.food"), value: money(food), kind: "" },
+        setOff ? { label: t("order.set", { names: setNames.join(", ") }), value: "−" + money(setOff), kind: "disc" } : null,
+        pct ? { label: t("order.disc", { code: promo }) + ` −${pct}%`, value: "−" + money(disc), kind: "disc" } : null,
+        { label: t("order.total"), value: money(total), kind: "total" },
+        { label: t("drawer.per"), value: money(total / guests), kind: "muted" }].filter(Boolean),
+      service: { label: t("drawer.service"), value: t("drawer.about", { r: serviceRange(food) }), note: t("drawer.serviceNote") },
+      page: (a, b) => t("pdf.page", { a, b })
+    };
+  }
   form.addEventListener("submit", async e => {
     e.preventDefault();
     let ok = true;
@@ -717,15 +752,23 @@
       setOff ? `${t("order.set", { names: setNames.join(", ") })}: −${money(setOff)}` : "",
       pct ? `${t("order.disc", { code: promo })}: −${pct}% (−${money(disc)})` : "",
       `${t("order.total")}: ${money(total)} (${money(total / guests)} ${t("order.per")})`,
+      `${t("order.service")}: ${serviceRange(food)}`,
       f.note ? `${t("order.note")}: ${f.note}` : ""
     ].filter((l, i, a) => l !== "" || a[i - 1] !== "").join("\n");
-    const btn = $("button[type=submit]", form); btn.disabled = true;
+    const btn = $("button[type=submit]", form); btn.disabled = true; btn.textContent = t("sent.making");
+    // the order is put into a PDF right here in the browser; with the chat server up, the file goes straight to the team
+    orderPdf = null; orderPdfName = `${t("pdf.file")}-${f.date}.pdf`;
+    try { orderPdf = await window.RAP_PDF.build(orderDoc(f)); } catch { orderPdf = null; }
     let direct = false;
-    try { direct = await (window.RAP_CHAT_API?.sendOrder?.(orderText) ?? false); } catch { direct = false; }
-    btn.disabled = false;
+    try { direct = await (window.RAP_CHAT_API?.sendOrder?.(orderText, orderPdf, orderPdfName) ?? false); } catch { direct = false; }
+    btn.disabled = false; btn.textContent = t("form.send");
     $("[data-preview]").textContent = orderText;
-    $("[data-sent-h]").textContent = direct ? t("sent.hOk") : t("sent.h");
-    $("[data-sent-p]").textContent = direct ? t("sent.pOk") : t("sent.p");
+    $("[data-sent-h]").textContent = direct ? t("sent.hOk") : orderPdf ? t("sent.h") : t("sent.hText");
+    $("[data-sent-p]").textContent = direct === "pdf" ? t("sent.pOk") : direct ? t("sent.pOkText") : orderPdf ? t("sent.p") : t("sent.pText");
+    let canShare = false; try { canShare = !direct && !!orderPdf && !!navigator.canShare?.({ files: [pdfFile()] }); } catch {}
+    $("[data-send=share]").hidden = !canShare;
+    $("[data-send=pdf]").hidden = !orderPdf; $("[data-send=pdf]").classList.toggle("light", canShare || direct);
+    $("[data-sent-or]").hidden = direct || !orderPdf;
     $("[data-send-btns]").hidden = direct;
     form.hidden = true; $("[data-sent]").hidden = false;
     const enc = encodeURIComponent(orderText);
@@ -736,6 +779,14 @@
   });
   form.addEventListener("input", e => e.target.classList.remove("invalid"));
   function send(kind, e) {
+    if (kind === "share" && orderPdf) {                 // the phone's own "send to" sheet, with the file attached
+      e.preventDefault(); navigator.share({ files: [pdfFile()], title: t("order.title") }).catch(() => {}); return;
+    }
+    if (kind === "pdf" && orderPdf) {
+      e.preventDefault(); const a = document.createElement("a"), url = URL.createObjectURL(orderPdf);
+      a.href = url; a.download = orderPdfName; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000);
+      if (!$("[data-send-btns]").hidden) toast(t("sent.attach")); return;
+    }
     if (kind !== "copy") return;
     e.preventDefault();
     (navigator.clipboard?.writeText(orderText) || Promise.reject()).then(() => toast(t("toast.copied"))).catch(() => toast(t("toast.copyfail")));
@@ -994,6 +1045,9 @@
   let seen = false; try { seen = sessionStorage.getItem("rap-intro"); sessionStorage.setItem("rap-intro", 1); } catch {}
   const skip = seen || new URLSearchParams(location.search).has("nointro") || reduced;
   if (skip) intro.classList.add("done"); else setTimeout(() => intro.classList.add("done"), 1200);
+  // somebody who comes back finds the order where they left it: say so once per visit
+  let greeted = false; try { greeted = sessionStorage.getItem("rap-back"); sessionStorage.setItem("rap-back", 1); } catch {}
+  if (!greeted && Object.keys(cart).length && !new URLSearchParams(location.search).has("nointro")) setTimeout(() => { toast(t("toast.back")); bumpCart(); }, skip ? 900 : 2200);
 
   /* ---------- boot ---------- */
   applyStatic(); renderMenu(); renderSets(); renderLofts(); renderEvents(); renderMarquee(); renderKnow(); renderKit(); renderFaq(); render();

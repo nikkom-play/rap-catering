@@ -1,7 +1,7 @@
 /* RAP Catering — live chat widget. Vanilla JS, no build step.
    Talks to chat-server/server.py; the team answers from a Telegram group.
    Needs: chat-config.js (window.RAP_CHAT) before this file, chat.css, styles.css (for the mascot icon).
-   Public: window.RAP_CHAT_API = { open(text?), close(), sendOrder(text) -> Promise<boolean> } */
+   Public: window.RAP_CHAT_API = { open(text?), close(), sendOrder(text, pdf?, fileName?) -> Promise<"pdf" | "text" | false> } */
 (() => {
   "use strict";
   if (window.RAP_CHAT_API) return;
@@ -401,11 +401,15 @@
   }
 
   /* ---------- order requests ---------- */
-  async function sendOrder(text) {
+  // the order goes to the team as text and, when there is one, as a PDF file (base64 inside the same JSON)
+  const b64 = blob => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(",")[1] || ""); fr.onerror = rej; fr.readAsDataURL(blob); });
+  async function sendOrder(text, pdf, file) {
     if (!API || typeof text !== "string" || !text.trim()) return false;
     try {
-      const r = await req("/api/order", { body: { text: text.slice(0, 6000), lang: lang() }, timeout: 15000 });
-      return r.ok === true;
+      const body = { text: text.slice(0, 6000), lang: lang() };
+      if (pdf && pdf.size && pdf.size <= 6e6) { body.pdf = await b64(pdf); body.file = String(file || "order.pdf").slice(0, 80); }
+      const r = await req("/api/order", { body, timeout: 30000 });
+      return r.ok === true ? (r.pdf === true ? "pdf" : "text") : false;   // "pdf": the team has the file too; "text": only the text went through
     } catch { return false; }
   }
 
