@@ -442,9 +442,8 @@ html:not(.js) [data-split] .w>span{transform:none}
 .btn:disabled{opacity:.6}
 
 /* ================= CURSOR: a small black fork ================= */
-.has-cursor,.has-cursor *{cursor:none!important}
-.has-cursor :is(input,textarea,select,[contenteditable]){cursor:text!important}
-.has-cursor select{cursor:default!important}
+.has-cursor,.has-cursor *,.has-cursor *::before,.has-cursor *::after{cursor:none!important}  /* the fork stays a fork everywhere, over fields too */
+.has-cursor ::-webkit-calendar-picker-indicator{cursor:none!important}
 .cursor{position:fixed;left:0;top:0;z-index:300;pointer-events:none;display:none;color:var(--red)}
 .has-cursor .cursor{display:block}
 .cursor.hide,.cursor.gone{opacity:0}
@@ -656,7 +655,7 @@ section{padding:110px var(--pad)}
 .set ul li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line)}
 .set ul li span:last-child{white-space:nowrap}
 .set .tot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px;font-weight:600}
-.set .tot small{display:block;margin-top:4px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.set .tot small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
 .set .tot-p{display:flex;flex-direction:column;align-items:flex-end;line-height:1;gap:3px}
 .set .tot-p s{font-size:14px;font-weight:500;color:var(--muted)}
 .set .tot b{font-family:var(--display);font-size:32px;font-weight:800}
@@ -755,7 +754,6 @@ section{padding:110px var(--pad)}
 .sum-row.total{border-top:2px solid var(--ink);margin-top:6px;padding-top:10px;font-weight:600}
 .sum-row.total b{font-family:var(--display);font-size:32px;font-weight:800;line-height:1}
 .sum-row.muted{color:var(--muted);font-size:14px}
-.hint{font-family:Caveat,cursive;font-size:22px;color:var(--red2);margin:6px 0 4px;min-height:10px}
 .req{margin-top:20px;padding-top:20px;border-top:2px solid var(--ink);display:grid;gap:12px}
 .req h3{font-size:34px}
 .req label{display:grid;gap:6px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
@@ -867,14 +865,14 @@ section{padding:110px var(--pad)}
 .amt label{display:flex;align-items:baseline;gap:3px;height:32px;padding:0 9px;border-radius:8px;background:var(--paper);color:var(--ink);cursor:text}
 .amt label:focus-within{outline:2px solid var(--ink)}
 .amt input{width:4.2ch;border:0;background:none;font:700 16px/32px var(--text);color:inherit;text-align:right;padding:0;outline:0}
-.amt label span{font-size:13px;font-weight:600;color:var(--muted)}
+.amt label span{font-size:13px;font-weight:600;color:var(--muted);width:2.7em;text-align:left;white-space:nowrap}
 .ctl-sum{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}
 .ctl-sum small{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
 .ctl-sum b{font-family:var(--display);font-size:22px;font-weight:800;color:var(--red)}
 .line .amt{height:34px;border-radius:9px;box-shadow:none}
 .line .amt button{width:30px;height:34px;font-size:18px;border-radius:9px}
 .line .amt label{height:26px;padding:0 6px}
-.line .amt input{font-size:14px;line-height:26px;width:3.6ch}
+.line .amt input{font-size:14px;line-height:26px;width:4.3ch}
 .line .amt label span{font-size:12px}
 @media (max-width:760px){
   .ctl{flex-wrap:wrap;gap:6px}
@@ -1189,9 +1187,6 @@ body.menu-open .rc-launch:after{animation:none}
 body.menu-open .rc-agent{animation:none}
 
 /* the frame on what the fork is aimed at: one frame for the whole site, it slides from control to control. White with a dark hairline, so it reads on cream, red and black. */
-.aim{position:fixed;left:0;top:0;z-index:299;pointer-events:none;box-sizing:border-box;border:2px solid #fff;box-shadow:0 0 0 1.5px rgba(20,16,14,.82),0 8px 18px rgba(20,10,5,.16);opacity:0;transition:opacity .16s,transform .16s var(--ease),width .16s var(--ease),height .16s var(--ease),border-radius .16s}
-.aim.on{opacity:1}
-.aim:not(.on){transition:opacity .16s}
 
 
 /* ================= the menu, twelfth pass: pages side by side, the van between them ================= */

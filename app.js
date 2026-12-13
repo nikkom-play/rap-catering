@@ -7,7 +7,7 @@
   const RU = window.RAP_MENU_RU || { cats: {}, groups: {}, items: {} };
   const I18N = window.RAP_I18N;
   const PHOTOS = window.RAP_PHOTOS || {};
-  const PV = "?v=24";                              // bump when dish photos are replaced, so browsers drop the old ones
+  const PV = "?v=25";                              // bump when dish photos are replaced, so browsers drop the old ones
   const LOCAL = new Set(window.RAP_LOCAL || []); // dishes with our own catering photos in assets/menu/
   const PROMO = window.RAP_PROMO || {};
   const NO_MEAT = new Set(window.RAP_NO_MEAT || []); // dishes with no meat or fish among the listed ingredients
@@ -112,7 +112,7 @@
   const SETS = [
     { key: "lunch", en: ["For the office", "Team lunch", "pizza sandwiches, salad, mini burgers, brownies"], ru: ["В офис", "Обед", "пицца-сэндвичи, салат, мини-бургеры, брауни"],
       items: { "ps-mortadella": 5, "ps-chicken": 5, "salad-caesar-chicken": 20, "mini-burger-classic": 20, "cake-brownie": 20 } },
-    { key: "party", star: true, en: ["Standing reception", "Party", "9 bites per guest"], ru: ["Фуршет", "Вечеринка", "9 закусок на гостя"],
+    { key: "party", star: true, en: ["Standing reception", "Party", "nine kinds of bites, 20 of each"], ru: ["Фуршет", "Вечеринка", "девять видов закусок по 20 штук"],
       items: { "canape-salmon": 20, "cracker-shrimp": 20, "crostini-tomato": 20, "toast-tartare": 20, "mini-burger-cherry": 20, "mini-hotdog-classic": 20, "taco-shrimp": 20, "cheesecake-classic": 20, "churros-chocolate": 20 } },
     { key: "pizza", en: ["Trays to share", "Pizza night", "pizza, antipasti and tiramisu"], ru: ["Подносы на всех", "Пицца-вечер", "пицца, антипасти и тирамису"],
       items: { "ps-mortadella": 4, "ps-beef": 4, "ps-caprese": 2, "pizza-margherita": 2, "pizza-pepperoni": 2, "pizza-pear": 1, "anti-prosciutto": 5, "anti-olives": 3, "dessert-tiramisu": 20 } },
@@ -541,7 +541,7 @@
         <span class="tag">${tag}${s.star ? ` · <span class="hand">${t("sets.most")}</span>` : ""}</span>
         <h3 class="cond">${title}</h3><span class="g">20 ${t("sets.guests")} · ${sub}</span>
         <ul>${ids.map(id => `<li><span>${nameOf(ITEMS[id])}</span><span>× ${qtyLabel(ITEMS[id], s.items[id])}</span></li>`).join("")}</ul>
-        <div class="tot"><span>${money(price / 20)} ${t("sets.per")}<small>${t("sets.save", { sum: money(full - price) })}</small></span><span class="tot-p"><s>${money(full)}</s><b>${money(price)}</b></span></div>
+        <div class="tot"><span><small>${t("sets.save", { sum: money(full - price) })}</small></span><span class="tot-p"><s>${money(full)}</s><b>${money(price)}</b></span></div>
         <button class="btn ${s.star ? "light" : ""} full" data-set="${s.key}">${t("sets.add")}</button>
       </article>`;
     }).join("");
@@ -610,11 +610,6 @@
     $("[data-disc-label]").textContent = pct ? t("promo.ok", { code: promo, n: pct }) : "";
     $("[data-disc]").textContent = "−" + money(disc);
     $("[data-grand]").textContent = money(total);
-    $("[data-per-guest]").textContent = guests ? money(total / guests) : "—";
-    const pcs = ids.filter(id => isPiece(ITEMS[id])).reduce((n, id) => n + cart[id], 0);
-    const per = guests ? pcs / guests : 0;
-    $("[data-pcs-guest]").textContent = guests ? per.toFixed(1) : "—";
-    $("[data-hint]").textContent = !ids.length ? "" : per < 6 ? t("hint.low") : per > 16 ? t("hint.high") : t("hint.ok");
     $("[data-service-sum]").textContent = ids.length ? t("drawer.about", { r: serviceRange(food) }) : "";
     const pi = $("[data-promo] input");
     if (document.activeElement !== pi) pi.value = promo || "";
@@ -731,7 +726,7 @@
         setOff ? { label: t("order.set", { names: setNames.join(", ") }), value: "−" + money(setOff), kind: "disc" } : null,
         pct ? { label: t("order.disc", { code: promo }) + ` −${pct}%`, value: "−" + money(disc), kind: "disc" } : null,
         { label: t("order.total"), value: money(total), kind: "total" },
-        { label: t("drawer.per"), value: money(total / guests), kind: "muted" }].filter(Boolean),
+        ].filter(Boolean),
       service: { label: t("drawer.service"), value: t("drawer.about", { r: serviceRange(food) }), note: t("drawer.serviceNote") },
       page: (a, b) => t("pdf.page", { a, b })
     };
@@ -751,7 +746,7 @@
       "", `${t("order.food")}: ${money(food)}`,
       setOff ? `${t("order.set", { names: setNames.join(", ") })}: −${money(setOff)}` : "",
       pct ? `${t("order.disc", { code: promo })}: −${pct}% (−${money(disc)})` : "",
-      `${t("order.total")}: ${money(total)} (${money(total / guests)} ${t("order.per")})`,
+      `${t("order.total")}: ${money(total)}`,
       `${t("order.service")}: ${serviceRange(food)}`,
       f.note ? `${t("order.note")}: ${f.note}` : ""
     ].filter((l, i, a) => l !== "" || a[i - 1] !== "").join("\n");
@@ -909,13 +904,11 @@
     // Aiming. The pointer is the tip of the middle tine, as the tip of the arrow is with any cursor. But a fork has a body, and it is as natural to put its head
     // or its middle on a button as its tip. So three points of the fork are looked at: the tip, the middle of the head and the middle of the whole fork.
     // What two of them lie on is the target; when all three differ, or two lie on nothing, the tip decides, then the head, then the middle, then the handle.
-    // A big target (a dish photo) gives way to a small one (a plus or a minus) that another point is on. The target always gets a frame,
-    // so before pressing you see what the press will do.
+    // A big target (a dish photo) gives way to a small one (a plus or a minus) that another point is on. Nothing is drawn around the target:
+    // a frame that jumped from field to field as the fork moved over the order was in the way (the user's words: "impossible to use").
     const CTL = "a[href],button:not([disabled]),input,select,textarea,label,summary,[role=tab]";
     const AX = [.375, .927], along = d => [AX[0] * d, AX[1] * d];                       // the fork's axis, from the tip to the end of the handle
     const HEAD = along(9), MID = along(20), REST = [[-4, 2.5], [4.6, -1], along(30), along(38)];   // the outer tines and the handle: only when nothing else is hit
-    const ring = Object.assign(document.createElement("i"), { className: "aim" });
-    ring.setAttribute("aria-hidden", "true"); document.body.appendChild(ring);
     let px = -1, py = -1, aimEl = null, aimSoft = false, aimRaf = 0, downAt = null;
     const ctlAt = (dx, dy) => document.elementFromPoint(px + dx, py + dy)?.closest(CTL) || null;
     const big = el => { const r = el.getBoundingClientRect(); return r.width > 300 || r.height > 110; };
@@ -933,23 +926,16 @@
         if (ctl && big(ctl)) ctl = [c0, c1, c2].find(c => c && c !== ctl && !big(c)) || ctl;
       }
       const on = ctl || exact;
-      cursor.classList.toggle("hide", typing);
       cursorOver = !on || on.closest(".stepper,.amt") ? null : on.closest("[data-cursor]");
       cursor.classList.toggle("link", !cursorOver && !!ctl);
       setCursorLabel();
       aimEl = ctl; aimSoft = !!ctl && ctl !== c0;
-      const r = ctl && !typing && !ctl.matches(".ph-btn,.cat-btn[aria-selected=true]") ? ctl.getBoundingClientRect() : null;
-      if (r && r.width && r.width < 560 && r.height < 200) {
-        const rad = parseFloat(getComputedStyle(ctl).borderTopLeftRadius) || 0, g = 4;
-        Object.assign(ring.style, { transform: `translate(${(r.left - g).toFixed(1)}px,${(r.top - g).toFixed(1)}px)`, width: (r.width + g * 2).toFixed(1) + "px", height: (r.height + g * 2).toFixed(1) + "px", borderRadius: Math.min(rad + g, (r.height + g * 2) / 2) + "px" });
-        ring.classList.add("on");
-      } else ring.classList.remove("on");
     };
     const askAim = () => { if (!aimRaf) aimRaf = requestAnimationFrame(aim); };
     addEventListener("pointermove", e => { px = e.clientX; py = e.clientY; cursor.style.transform = `translate(${px}px,${py}px)`; cursor.classList.remove("gone"); askAim(); }, { passive: true });
     document.addEventListener("scroll", askAim, { passive: true, capture: true });   // the page moved under a still pointer
     document.addEventListener("transitionend", askAim, { passive: true });           // a button finished moving under it
-    new MutationObserver(ms => { if (ms.some(m => m.target !== ring && !cursor.contains(m.target))) askAim(); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["hidden", "aria-selected", "class"], childList: true });
+    new MutationObserver(ms => { if (ms.some(m => !cursor.contains(m.target))) askAim(); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["hidden", "aria-selected", "class"], childList: true });
     // a press takes aim afresh, at the very point of the press, so the frame and the press never disagree
     document.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; px = e.clientX; py = e.clientY; downAt = [px, py]; aim(); }, true);
     // the fork lies on one control and its tip on another: the press must not leave its focus on the wrong one
@@ -965,7 +951,7 @@
     // every press is a short stab: the fork drives in and springs back, whatever the button does next
     document.addEventListener("pointerdown", () => { cursor.classList.remove("stab"); void cursor.offsetWidth; cursor.classList.add("stab"); });
     cursor.addEventListener("animationend", e => { if (e.target === cursor) cursor.classList.remove("stab"); });
-    document.documentElement.addEventListener("mouseleave", () => { cursor.classList.add("gone"); ring.classList.remove("on"); });
+    document.documentElement.addEventListener("mouseleave", () => cursor.classList.add("gone"));
     document.documentElement.addEventListener("mouseenter", () => cursor.classList.remove("gone"));
   }
 
