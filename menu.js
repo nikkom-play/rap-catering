@@ -42,7 +42,7 @@ window.RAP_MENU = [
     { title: "Pizza", items: [
       ["pizza-margherita", "Margherita", "Tomato sauce, mozzarella, basil", 6.00, "pc", "450 g"],
       ["pizza-pepperoni", "Pepperoni", "Pepperoni, mozzarella, tomato sauce", 6.60, "pc", "500 g"],
-      ["pizza-meat", "Meat Lover’s Pizza", "Pepperoni, ham, bacon, mozzarella, tomato sauce", 8.40, "pc", "550 g"],
+      ["pizza-meat", "Meat Lover’s Pizza", "Sliced chorizo sausages, ham, bacon, mozzarella, tomato sauce", 8.40, "pc", "550 g"],
       ["pizza-mortadella", "Mortadella & Stracciatella", "Mortadella, stracciatella, mozzarella, truffle honey", 7.80, "pc", "520 g"],
       ["pizza-pear", "Pear & Gorgonzola", "Pear, Gorgonzola, mozzarella", 7.20, "pc", "480 g"],
     ]},
